@@ -1,0 +1,165 @@
+:root {
+--base-text-color: #f5f5f5;
+--base-background-color: #1a1a1a;
+--painel-background-color: #242424;
+--tarefa-background-color: #2f2f2f;
+--tarefa-completa-background-color: #3a2a1f;
+--tarefa-completa-status-background-color: #ff7a00;
+--tarefa-incompleta-status-background-color: #2f2f2f;
+--apagar-background-color: #ff5c5c;
+--adicionar-background-color: #ff7a00;
+
+}
+
+[data-theme="light"] {
+    --base-text-color: #2d2d2d;
+    --base-background-color: #f8f9fb;
+    --painel-background-color: #ffffff;
+    --tarefa-background-color: #f1f3f6;
+    --tarefa-completa-background-color: #ffe8d6;
+    --tarefa-completa-status-background-color: #ff7a00;
+    --tarefa-incompleta-status-background-color: #ffffff;
+    --apagar-background-color: #e63946;
+    --adicionar-background-color: #ff7a00;
+    --hover-laranja: #e66900;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--base-background-color);
+    color: var(--base-text-color);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.5em;
+    background-color: var(--tarefa-background-color);
+    color: var(--base-text-color);
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    opacity: 0.85;
+}
+
+button:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+main {
+    background-color: var(--painel-background-color);
+
+    width: 100%;
+    max-width: 400px;
+    height: calc(100% - 2em);
+    max-height: 600px;
+
+    margin: 1em;
+    padding: 1em;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1em;
+}
+
+header {
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 0.25em;
+    color: var(--base-text-color);
+    cursor: pointer;
+}
+
+.tarefas {
+    flex-grow: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tarefa-background-color) var(--painel-background-color);
+}
+
+.tarefas ul {
+    list-style: none;
+}
+
+.tarefas li {
+    background-color: var(--tarefa-background-color);
+    padding: 1em;
+    margin-bottom: 0.5em;
+    border-radius: 5px;
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    cursor: pointer;
+}
+
+.tarefas li.completa {
+    background-color: var(--tarefa-completa-background-color);
+}
+
+.tarefas li:last-child {
+    margin-bottom: 0;
+}
+.tarefas li .descricao {
+    flex-grow: 1;
+}
+.tarefas li .status {
+    text-wrap: nowrap;
+    background-color: var(--tarefa-incompleta-status-background-color);
+    padding: 0.5em;
+    font-size: 1em;
+    color: var(--base-text-color);
+    border-radius: 5px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.tarefas li.completa .status {
+    background-color: var(--tarefa-completa-status-background-color);
+}
+
+.tarefas li button {
+    text-wrap: nowrap;
+    background-color: var(--apagar-background-color);
+    border: none;
+    padding: 0.5em;
+    font-size: 1em;
+    color: var(--base-text-color);
+    border-radius: 5px;
+}
+
+.nova-tarefa {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.nova-tarefa button {
+    padding: 0.5em 1em;
+    border-radius: 5px;
+    border: none;
+    background-color: var(--adicionar-background-color);
+    color: var(--base-text-color);
+}
